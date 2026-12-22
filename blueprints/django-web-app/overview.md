@@ -9,7 +9,7 @@ the way `fastapi-service` is the Python answer for a JSON API.
 
 ## What you get
 
-- **Django 6.1.1**, `dj-database-url` 3.1.2, and under `postgres`
+- **Django 6.1.4**, `dj-database-url` 3.1.2, and under `postgres`
   `psycopg[binary]` 3.3.6. Every version pinned with `==`.
 - **Default-deny authentication.** `LoginRequiredMiddleware` protects every
   view that does not opt out with `@login_not_required`. One test fails when

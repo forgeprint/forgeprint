@@ -1,5 +1,14 @@
 # Changelog — nextjs-fullstack-app
 
+## 1.1.1 — 2026-12-22
+
+Security: pinned versions move past published advisories.
+
+- `next` moves from 16.3.6 to 16.4.5, the first release clear of every known
+  advisory. Two are critical, both unauthenticated remote code execution:
+  GHSA-2464-fhr4-w9xw (SVG image optimisation) and GHSA-673q-mjm6-r5xr
+  (`use cache`).
+
 ## 1.1.0 — 2026-09-25
 
 Feature: payments option, Stripe hosted Checkout, per D11 of

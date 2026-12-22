@@ -27,7 +27,7 @@ Docker, which runs the local database.
 3. Create `requirements.txt` with:
 
    ```text
-   django==6.1.1
+   django==6.1.4
    dj-database-url==3.1.2
    psycopg[binary]==3.3.6
    ```
@@ -41,7 +41,7 @@ Docker, which runs the local database.
 3. Create `requirements.txt` with:
 
    ```text
-   django==6.1.1
+   django==6.1.4
    dj-database-url==3.1.2
    ```
 
@@ -50,7 +50,7 @@ Docker, which runs the local database.
 <!-- endif -->
 
 4. Install the pinned dependencies: `"$(cat python.path)" -m pip install -r requirements.txt`
-   Verify: `"$(cat python.path)" -c "import django; assert django.get_version() == '6.1.1'"`
+   Verify: `"$(cat python.path)" -c "import django; assert django.get_version() == '6.1.4'"`
 
 5. Create `manage.py` with:
 

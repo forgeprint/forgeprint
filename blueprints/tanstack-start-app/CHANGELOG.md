@@ -1,5 +1,16 @@
 # Changelog — tanstack-start-app
 
+## 1.0.1 — 2026-12-22
+
+Security: pinned versions move past published advisories.
+
+- `@tanstack/react-start` moves from 1.168.58 to 1.168.60, and
+  `@tanstack/react-router` to the 1.170.41 it depends on. The critical one is
+  GHSA-qx66-fv34-fjm8: reflected XSS in server-function responses.
+- `vite` moves from 8.3.1 to 8.3.7. The critical one is GHSA-p4f5-76q4-ffq7:
+  remote code execution through a development server exposed to the network.
+- `zod` moves from 4.6.5 to 4.6.6.
+
 ## 1.0.0 — 2026-09-25
 
 First version.

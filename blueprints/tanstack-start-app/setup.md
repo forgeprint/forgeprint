@@ -42,12 +42,12 @@ account anywhere.
        "vitest": "5.0.1"
      },
      "dependencies": {
-       "@tanstack/react-router": "1.170.39",
-       "@tanstack/react-start": "1.168.58",
+       "@tanstack/react-router": "1.170.41",
+       "@tanstack/react-start": "1.168.60",
        "nitro": "3.0.260903-beta",
        "react": "19.3.0",
        "react-dom": "19.3.0",
-       "zod": "4.6.5"
+       "zod": "4.6.6"
      },
      "devDependencies": {
        "@tailwindcss/vite": "4.3.3",
@@ -57,7 +57,7 @@ account anywhere.
        "@vitejs/plugin-react": "6.1.1",
        "tailwindcss": "4.3.3",
        "typescript": "6.0.3",
-       "vite": "8.3.1",
+       "vite": "8.3.7",
        "vitest": "5.0.1"
      }
    }

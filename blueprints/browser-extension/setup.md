@@ -47,9 +47,9 @@ extension running in a browser (see `overview.md`).
      },
      "devDependencies": {
        "@types/node": "22.20.4",
-       "happy-dom": "20.14.5",
+       "happy-dom": "21.0.4",
        "typescript": "7.0.2",
-       "vite": "8.3.1",
+       "vite": "8.3.7",
        "vitest": "5.0.1",
        "wxt": "0.21.4"
      }

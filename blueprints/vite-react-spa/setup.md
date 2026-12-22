@@ -38,7 +38,7 @@ declare, and npm.
      "dependencies": {
        "react": "19.3.0",
        "react-dom": "19.3.0",
-       "react-router": "8.4.0"
+       "react-router": "8.5.1"
      },
      "devDependencies": {
        "@eslint/js": "10.0.1",
@@ -58,7 +58,7 @@ declare, and npm.
        "tailwindcss": "4.3.3",
        "typescript": "6.0.3",
        "typescript-eslint": "8.70.1",
-       "vite": "8.3.1",
+       "vite": "8.3.7",
        "vitest": "5.0.1"
      }
    }

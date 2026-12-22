@@ -1,5 +1,13 @@
 # Changelog — tauri-desktop-app
 
+## 1.0.1 — 2026-12-22
+
+Security: pinned versions move past published advisories.
+
+- `vite` moves from 8.3.1 to 8.3.7. The critical one is GHSA-p4f5-76q4-ffq7:
+  remote code execution through a development server exposed to the network.
+- `serde_json` moves from 1.0.151 to 1.0.157, past three RustSec advisories.
+
 ## 1.0.0 — 2026-09-25
 
 First version.
