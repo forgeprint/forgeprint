@@ -13,7 +13,7 @@ first, which is what `tier: official` means in this catalog and why this is
 ## What you get
 
 - The official `laravel/laravel` 13.10.1 skeleton with the framework pinned to
-  13.33.0 and Fortify to 1.40.0, and the frontend packages pinned exactly
+  13.48.0 and Fortify to 1.45.0, and the frontend packages pinned exactly
   rather than by caret range.
 - SQLite as a file in the project: no database server, no container, nothing
   to start before `php artisan migrate`.

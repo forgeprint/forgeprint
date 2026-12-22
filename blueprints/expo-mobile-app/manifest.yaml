@@ -1,7 +1,7 @@
 schema: 1
 slug: expo-mobile-app
 name: 'Expo Mobile App'
-version: 1.0.0
+version: 1.0.1
 tier: community
 provenance: generated
 maintainers: [aliosmanmho]
@@ -19,6 +19,6 @@ derived_from:
   url: https://github.com/expo/expo/tree/main/templates/expo-template-default
   license: MIT
   verified_on: 2026-09-25
-  note: 'Scaffolded from the published template at 57.0.27; the recipe replaces the home screen and one hook, and adds the tests, lint, CI and checks.'
+  note: 'Scaffolded from the published template at 57.0.36; the recipe replaces the home screen and one hook, and adds the tests, lint, CI and checks.'
 deprecated: false
 supersedes: null

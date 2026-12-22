@@ -47,18 +47,18 @@ module at all; the CI workflow also sets `NUXT_TELEMETRY_DISABLED=1`.
      "dependencies": {
        "@tailwindcss/vite": "4.3.3",
        "h3": "1.15.11",
-       "nuxt": "4.5.2",
+       "nuxt": "4.7.1",
        "tailwindcss": "4.3.3",
        "vue": "3.5.43",
        "vue-router": "5.3.1",
-       "zod": "4.6.5"
+       "zod": "4.6.7"
      },
      "devDependencies": {
        "@nuxt/eslint": "1.17.0",
        "@nuxt/test-utils": "4.3.2",
        "@vue/test-utils": "2.5.1",
        "eslint": "10.11.0",
-       "happy-dom": "20.14.5",
+       "happy-dom": "21.0.4",
        "typescript": "6.0.3",
        "vitest": "5.0.1",
        "vue-tsc": "3.3.11"

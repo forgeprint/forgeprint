@@ -43,19 +43,19 @@ download a toolchain in the middle of the recipe.
    # Pure-Rust crypto rather than aws-lc-rs, so the build needs no C toolchain
    # beyond the linker. Only HS256 is accepted; see src/auth.rs.
    jsonwebtoken = { version = "=11.1.0", default-features = false, features = ["rust_crypto"] }
-   serde = { version = "=1.0.229", features = ["derive"] }
-   serde_json = "=1.0.151"
+   serde = { version = "=1.0.230", features = ["derive"] }
+   serde_json = "=1.0.157"
    # Postgres only, no TLS, no MySQL or SQLite drivers. `macros` is for
    # `migrate!`, `FromRow` and `#[sqlx::test]`; queries are checked at run time.
    sqlx = { version = "=0.9.0", default-features = false, features = ["runtime-tokio", "postgres", "macros", "migrate"] }
-   tokio = { version = "=1.53.1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
+   tokio = { version = "=1.53.3", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
    tower-http = { version = "=0.7.1", features = ["limit", "timeout", "trace"] }
    tracing = "=0.1.44"
    tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["fmt", "json", "std"] }
 
    [dev-dependencies]
    futures-util = { version = "=0.3.34", default-features = false }
-   tokio = { version = "=1.53.1", features = ["io-util"] }
+   tokio = { version = "=1.53.3", features = ["io-util"] }
    tower = { version = "=0.5.3", default-features = false, features = ["util"] }
 
    [lints.rust]

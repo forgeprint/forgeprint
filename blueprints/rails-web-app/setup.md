@@ -13,11 +13,11 @@ Requires Ruby 3.3 or newer from a version manager (rbenv, asdf, mise, or
 `ruby/setup-ruby` in CI), so that gems install without elevated privileges;
 Git, Docker and curl.
 
-1. Install the pinned Rails, whose generator writes the rest of the project: `gem install rails --version 8.1.4 --no-document`
-   Verify: `rails _8.1.4_ --version | grep -qx "Rails 8.1.4"`
+1. Install the pinned Rails, whose generator writes the rest of the project: `gem install rails --version 8.1.4.1 --no-document`
+   Verify: `rails _8.1.4.1_ --version | grep -qx "Rails 8.1.4.1"`
 
-2. Generate the application into this directory. SQLite, Propshaft, import maps and Solid Queue, Cache and Cable are the Rails 8 defaults and are named so the command means the same thing on a later Rails; Kamal, system tests, Action Mailbox, Action Text, Active Storage and Jbuilder are left out because nothing here uses or verifies them: `rails _8.1.4_ new . --name=webapp --database=sqlite3 --asset-pipeline=propshaft --javascript=importmap --skip-kamal --skip-system-test --skip-action-mailbox --skip-action-text --skip-active-storage --skip-jbuilder`
-   Verify: `bin/rails --version | grep -qx "Rails 8.1.4"`
+2. Generate the application into this directory. SQLite, Propshaft, import maps and Solid Queue, Cache and Cable are the Rails 8 defaults and are named so the command means the same thing on a later Rails; Kamal, system tests, Action Mailbox, Action Text, Active Storage and Jbuilder are left out because nothing here uses or verifies them: `rails _8.1.4.1_ new . --name=webapp --database=sqlite3 --asset-pipeline=propshaft --javascript=importmap --skip-kamal --skip-system-test --skip-action-mailbox --skip-action-text --skip-active-storage --skip-jbuilder`
+   Verify: `grep -q '^gem "rails", "~> 8.1.4"' Gemfile`
 
 3. Replace `Gemfile` with every gem the application names pinned to an exact version:
 
@@ -27,9 +27,9 @@ Git, Docker and curl.
    # Every gem the application names is pinned to an exact version, so the
    # project resolves the same way on every machine and on every day.
    # Gemfile.lock pins what these depend on.
-   gem "rails", "8.1.4"
+   gem "rails", "8.1.4.1"
    gem "propshaft", "1.3.2"
-   gem "sqlite3", "2.9.6"
+   gem "sqlite3", "2.10.2"
    gem "puma", "8.0.2"
    gem "importmap-rails", "2.2.3"
    gem "turbo-rails", "2.0.23"
@@ -65,7 +65,7 @@ Git, Docker and curl.
    Verify: `grep -q 'gem "brakeman", "8.0.6"' Gemfile`
 
 4. Resolve the pinned gems and rewrite `Gemfile.lock` from them: `bundle install`
-   Verify: `test "$(bundle exec brakeman --version)" = "brakeman 8.0.6"`
+   Verify: `bin/rails --version | grep -qx "Rails 8.1.4.1" && test "$(bundle exec brakeman --version)" = "brakeman 8.0.6"`
 
 5. Generate authentication: a `User` with `has_secure_password`, database-backed sessions, sign-in, sign-out, password reset, and the tests for them: `bin/rails generate authentication`
    Verify: `test -f app/controllers/concerns/authentication.rb`

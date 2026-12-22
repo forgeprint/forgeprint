@@ -1,5 +1,13 @@
 # Changelog — rust-axum-service
 
+## 1.0.1 — 2026-12-22
+
+Fix: the lock file could not be generated, because `serde` 1.0.229 was yanked.
+
+- `serde` moves to 1.0.230.
+- `serde_json` moves to 1.0.157 and `tokio` to 1.53.3, both past RustSec
+  advisories against the old pins.
+
 ## 1.0.0 — 2026-09-25
 
 First version.

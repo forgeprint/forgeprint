@@ -1,5 +1,13 @@
 # Changelog — nuxt-app
 
+## 1.0.1 — 2026-12-22
+
+Fix: the install and the test suite had stopped working against current
+transitive dependencies.
+
+- `nuxt` moves to 4.7.1, past the advisories against 4.5.2.
+- `happy-dom` moves to 21.0.4 and `zod` to 4.6.7, both for advisories.
+
 ## 1.0.0 — 2026-09-25
 
 First version, and the catalog's first Vue blueprint.

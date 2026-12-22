@@ -12,7 +12,7 @@ is what `tier: official` means in this catalog and why this is `community`.
 
 ## What you get
 
-- Expo's default template at 57.0.27: Expo Router with native tabs, a themed
+- Expo's default template at 57.0.36: Expo Router with native tabs, a themed
   component set, the React Compiler, typed routes and static web output.
 - A home screen whose rule lives in a plain function (`src/features/greeting`)
   and whose wiring is tested through `expo-router/testing-library`: typing,

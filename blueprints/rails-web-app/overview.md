@@ -12,7 +12,7 @@ is what `tier: official` means in this catalog and why this is `community`.
 
 ## What you get
 
-- Rails 8.1.4 with the Rails 8 defaults: SQLite for everything, Solid Queue,
+- Rails 8.1.4.1 with the Rails 8 defaults: SQLite for everything, Solid Queue,
   Solid Cache and Solid Cable in the database, Propshaft, import maps, Hotwire.
   No Node, no Redis.
 - `bin/rails generate authentication`: sign-in, sign-out and password reset,

@@ -1,5 +1,17 @@
 # Changelog — rails-web-app
 
+## 1.2.2 — 2026-12-22
+
+Fix: step 2 failed once Rails 8.1.4.1 was released. The generator writes
+`~> 8.1.4` into the `Gemfile`, so Bundler installed the newer patch and the
+check for exactly 8.1.4 refused it.
+
+- Rails moves to 8.1.4.1 and `sqlite3` to 2.10.2, which is past an advisory
+  against 2.9.6.
+- The exact Rails version is now checked in step 4, after the `Gemfile` that
+  pins it has been written. Step 2 checks what the generator promises, so the
+  next patch release does not break it.
+
 ## 1.2.1 — 2026-10-05
 
 The health check in step 29 now says why it failed.
