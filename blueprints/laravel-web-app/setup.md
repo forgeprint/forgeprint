@@ -16,11 +16,11 @@ is a file in the project.
 1. Create the application from the pinned skeleton. Composer's own scripts are skipped so that everything they would do happens in a step below, where it can be seen: `composer create-project laravel/laravel:13.10.1 . --no-interaction --no-scripts`
    Verify: `php artisan --version`
 
-2. Pin the framework itself. The skeleton only asks for `^13.17`, so without this step two runs a month apart build on different frameworks: `composer require laravel/framework:13.33.0 --no-interaction --with-all-dependencies`
-   Verify: `php artisan --version | grep -q "13.33.0"`
+2. Pin the framework itself. The skeleton only asks for `^13.17`, so without this step two runs a month apart build on different frameworks: `composer require laravel/framework:13.48.0 --no-interaction --with-all-dependencies`
+   Verify: `php artisan --version | grep -q "13.48.0"`
 
-3. Add Fortify, which provides the login, registration and logout endpoints: `composer require laravel/fortify:1.40.0 --no-interaction`
-   Verify: `composer show laravel/fortify | grep -q "1.40.0"`
+3. Add Fortify, which provides the login, registration and logout endpoints: `composer require laravel/fortify:1.45.0 --no-interaction`
+   Verify: `composer show laravel/fortify | grep -q "1.45.0"`
 
 4. Stop if any installed package has a published security advisory: `composer audit --no-interaction`
    Verify: `test -f composer.lock`
@@ -609,7 +609,7 @@ is a file in the project.
         "concurrently": "10.0.5",
         "laravel-vite-plugin": "3.2.0",
         "tailwindcss": "4.3.3",
-        "vite": "8.3.1"
+        "vite": "8.3.8"
       },
       "optionalDependencies": {
         "@laravel/multiplex": "0.4.4"

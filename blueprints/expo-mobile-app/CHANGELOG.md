@@ -1,5 +1,15 @@
 # Changelog — expo-mobile-app
 
+## 1.0.1 — 2026-12-22
+
+Fix: the dependency check in step 20 failed, because Expo now expects
+`jest-expo` ~57.0.6 and the recipe installed 57.0.5.
+
+- `jest-expo` moves to 57.0.6 and the template to 57.0.36.
+- `expo` itself is pinned to 57.0.34. The template asks for a range, and the
+  version table the check reads ships inside `expo`, so a new patch changed
+  what the check expected without anything in the recipe changing.
+
 ## 1.0.0 — 2026-09-25
 
 First version, and the catalog's first `mobile` blueprint.

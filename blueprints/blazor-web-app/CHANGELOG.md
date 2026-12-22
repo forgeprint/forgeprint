@@ -1,5 +1,20 @@
 # Changelog — blazor-web-app
 
+## 1.0.2 — 2026-12-22
+
+Fix: the recipe failed at step 9 on any SDK whose template pins EF Core newer
+than 10.0.12.
+
+- The EF Core, Identity and test-host packages move from 10.0.12 to 10.0.16,
+  which is also past GHSA-47j5-f64q-w7xc in the Identity store.
+- `Design` is now written without a restore, and the next step restores it
+  together with `Tools`. 1.0.1 fixed a template older than the pin; a template
+  newer than the pin failed the same way (NU1605) from the other side. Neither
+  order of two restoring steps works for both.
+- A new step 17 pins `Microsoft.Extensions.Validation` to 10.0.16 in the test
+  project. bUnit resolves it at 10.0.10, under GHSA-rqwp-67g9-2w53, and the
+  audit refuses the build. The old steps 17 to 35 are now 18 to 36.
+
 ## 1.0.1 — 2026-10-12
 
 Fix: the recipe no longer depends on which .NET SDK patch the machine has.

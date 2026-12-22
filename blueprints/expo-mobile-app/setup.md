@@ -19,13 +19,13 @@ data the Expo CLI otherwise sends. `EXPO_OFFLINE=1` makes the dependency check
 read the version table inside the installed SDK instead of asking Expo's
 servers.
 
-1. Scaffold the app from Expo's default template, pinned to the SDK 57 release. `create-expo` is called directly because `create-expo-app` is a shim whose dependency on it is an open range, and `--no-agents-md` stops it writing its own `AGENTS.md`, `CLAUDE.md` and `.claude/settings.json` over the ones this blueprint provides: `EXPO_NO_TELEMETRY=1 npx --yes create-expo@5.0.2 . --template expo-template-default@57.0.27 --no-install --no-agents-md`
+1. Scaffold the app from Expo's default template, pinned to the SDK 57 release. `create-expo` is called directly because `create-expo-app` is a shim whose dependency on it is an open range, and `--no-agents-md` stops it writing its own `AGENTS.md`, `CLAUDE.md` and `.claude/settings.json` over the ones this blueprint provides: `EXPO_NO_TELEMETRY=1 npx --yes create-expo@5.0.2 . --template expo-template-default@57.0.36 --no-install --no-agents-md`
    Verify: `grep -q '"expo-router": "~57.0' package.json`
 
-2. Install the template's dependencies: `npm install --no-audit --no-fund`
-   Verify: `node -e "require.resolve('expo-router/entry')"`
+2. Install the template's dependencies, with `expo` itself pinned. The template asks for a range, and the version table step 20 checks against ships inside `expo`, so a newer patch would change what the check expects: `npm install --save-exact --no-audit --no-fund expo@57.0.34`
+   Verify: `grep -q '"expo": "57.0.34"' package.json && node -e "require.resolve('expo-router/entry')"`
 
-3. Add the test toolchain. `jest-expo` 57 is built on Jest 29, and Testing Library stays on 13 because Expo Router's `renderRouter` renders synchronously and Testing Library 14 made `render` asynchronous: `npm install --save-dev --save-exact --no-audit --no-fund jest@29.7.0 jest-expo@57.0.5 @testing-library/react-native@13.3.3 react-test-renderer@19.2.3 @types/jest@29.5.14`
+3. Add the test toolchain. `jest-expo` 57 is built on Jest 29, and Testing Library stays on 13 because Expo Router's `renderRouter` renders synchronously and Testing Library 14 made `render` asynchronous: `npm install --save-dev --save-exact --no-audit --no-fund jest@29.7.0 jest-expo@57.0.6 @testing-library/react-native@13.3.3 react-test-renderer@19.2.3 @types/jest@29.5.14`
    Verify: `npx jest --version`
 
 4. Add ESLint with the configuration Expo publishes for SDK 57. ESLint stays on 9 because the React and import plugins that configuration depends on do not accept 10: `npm install --save-dev --save-exact --no-audit --no-fund eslint@9.39.5 eslint-config-expo@57.0.2`

@@ -1,5 +1,14 @@
 # Changelog — laravel-web-app
 
+## 1.0.1 — 2026-12-22
+
+Fix: Composer refused to install the pinned framework, because 13.33.0 is under
+published security advisories.
+
+- `laravel/framework` moves to 13.48.0.
+- `laravel/fortify` moves to 1.45.0; 1.40.0 was refused for the same reason.
+- `vite` moves to 8.3.8, past the advisories against 8.3.1.
+
 ## 1.0.0 — 2026-09-25
 
 First version, and the catalog's first PHP blueprint.

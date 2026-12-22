@@ -26,24 +26,24 @@ Requires the .NET SDK 10 and curl.
 5. Add the project to the solution: `dotnet sln add src/BlazorApp`
    Verify: `dotnet sln list`
 
-6. Move the SQLite provider to a version whose native library is not under advisory GHSA-2m69-gcr7-jv3q (the template's resolves `SQLitePCLRaw.lib.e_sqlite3` 2.1.11): `dotnet add src/BlazorApp package Microsoft.EntityFrameworkCore.Sqlite --version 10.0.12`
+6. Move the SQLite provider to a version whose native library is not under advisory GHSA-2m69-gcr7-jv3q (the template's resolves `SQLitePCLRaw.lib.e_sqlite3` 2.1.11): `dotnet add src/BlazorApp package Microsoft.EntityFrameworkCore.Sqlite --version 10.0.16`
    Verify: `dotnet restore src/BlazorApp`
 
-7. Move the Identity store to the same servicing release: `dotnet add src/BlazorApp package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 10.0.12`
+7. Move the Identity store to the same servicing release: `dotnet add src/BlazorApp package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 10.0.16`
    Verify: `dotnet restore src/BlazorApp`
 
-8. Move the database error page to the same servicing release: `dotnet add src/BlazorApp package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore --version 10.0.12`
+8. Move the database error page to the same servicing release: `dotnet add src/BlazorApp package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore --version 10.0.16`
    Verify: `dotnet restore src/BlazorApp`
 
-9. Move EF Core's design-time package to the same servicing release. The
-   template pins the EF packages it adds to whatever SDK is installed, and
-   step 1 rolls the SDK forward by feature band — so on a machine whose
-   template pinned 10.0.11, moving the tools in the next step asks for a
-   `Design` NuGet refuses to downgrade (NU1605). Moving it explicitly is what
-   makes the recipe independent of the machine's SDK patch: `dotnet add src/BlazorApp package Microsoft.EntityFrameworkCore.Design --version 10.0.12`
-   Verify: `dotnet restore src/BlazorApp`
+9. Move EF Core's design-time package to the same servicing release, without
+   restoring yet. The template pins the EF packages it adds to whatever SDK is
+   installed, and `Tools` depends on a `Design` at least as new as itself, so
+   until both have moved NuGet can refuse the pair as a downgrade (NU1605),
+   whether the template's version is older or newer than this one. The next
+   step moves `Tools` and restores the two together: `dotnet add src/BlazorApp package Microsoft.EntityFrameworkCore.Design --version 10.0.16 --no-restore`
+   Verify: `grep -q 'Microsoft.EntityFrameworkCore.Design" Version="10.0.16"' src/BlazorApp/BlazorApp.csproj`
 
-10. Move the EF Core command-line tools to the same servicing release: `dotnet add src/BlazorApp package Microsoft.EntityFrameworkCore.Tools --version 10.0.12`
+10. Move the EF Core command-line tools to the same servicing release: `dotnet add src/BlazorApp package Microsoft.EntityFrameworkCore.Tools --version 10.0.16`
     Verify: `dotnet build src/BlazorApp`
 
 11. Create `Directory.Build.props`, which every project in the solution inherits:
@@ -240,13 +240,16 @@ Requires the .NET SDK 10 and curl.
 16. Reference the application from the tests: `dotnet add tests/BlazorApp.Tests reference src/BlazorApp`
     Verify: `dotnet build tests/BlazorApp.Tests`
 
-17. Add bUnit, which renders a component in memory without a browser: `dotnet add tests/BlazorApp.Tests package bunit --version 2.11.3`
+17. Pin the validation library bUnit brings in transitively. bUnit's own dependencies resolve it at a version under advisory GHSA-rqwp-67g9-2w53, which the audit in `Directory.Build.props` refuses: `dotnet add tests/BlazorApp.Tests package Microsoft.Extensions.Validation --version 10.0.16`
+    Verify: `dotnet restore tests/BlazorApp.Tests`
+
+18. Add bUnit, which renders a component in memory without a browser: `dotnet add tests/BlazorApp.Tests package bunit --version 2.11.3`
     Verify: `dotnet build tests/BlazorApp.Tests`
 
-18. Add the in-memory test host, so a test can make a real request through the whole pipeline: `dotnet add tests/BlazorApp.Tests package Microsoft.AspNetCore.Mvc.Testing --version 10.0.12`
+19. Add the in-memory test host, so a test can make a real request through the whole pipeline: `dotnet add tests/BlazorApp.Tests package Microsoft.AspNetCore.Mvc.Testing --version 10.0.16`
     Verify: `dotnet build tests/BlazorApp.Tests`
 
-19. Create `tests/BlazorApp.Tests/AppFactory.cs` with:
+20. Create `tests/BlazorApp.Tests/AppFactory.cs` with:
 
     ```csharp
     using BlazorApp.Data;
@@ -305,7 +308,7 @@ Requires the .NET SDK 10 and curl.
 
     Verify: `dotnet build tests/BlazorApp.Tests`
 
-20. Create `tests/BlazorApp.Tests/ComponentTests.cs` with:
+21. Create `tests/BlazorApp.Tests/ComponentTests.cs` with:
 
     ```csharp
     using BlazorApp.Components.Pages;
@@ -343,7 +346,7 @@ Requires the .NET SDK 10 and curl.
 
     Verify: `dotnet build tests/BlazorApp.Tests`
 
-21. Create `tests/BlazorApp.Tests/AccountTests.cs` with:
+22. Create `tests/BlazorApp.Tests/AccountTests.cs` with:
 
     ```csharp
     using System.Net;
@@ -455,7 +458,7 @@ Requires the .NET SDK 10 and curl.
 
     Verify: `dotnet build tests/BlazorApp.Tests`
 
-22. Create `tests/BlazorApp.Tests/PasswordTests.cs` with:
+23. Create `tests/BlazorApp.Tests/PasswordTests.cs` with:
 
     ```csharp
     using BlazorApp.Data;
@@ -522,7 +525,7 @@ Requires the .NET SDK 10 and curl.
 
     Verify: `dotnet build tests/BlazorApp.Tests`
 
-23. Create `tests/BlazorApp.Tests/TransportTests.cs` with:
+24. Create `tests/BlazorApp.Tests/TransportTests.cs` with:
 
     ```csharp
     using Microsoft.AspNetCore.Authentication.Cookies;
@@ -571,10 +574,10 @@ Requires the .NET SDK 10 and curl.
 
     Verify: `dotnet build tests/BlazorApp.Tests`
 
-24. Remove the template's placeholder test: `rm tests/BlazorApp.Tests/UnitTest1.cs`
+25. Remove the template's placeholder test: `rm tests/BlazorApp.Tests/UnitTest1.cs`
     Verify: `test ! -f tests/BlazorApp.Tests/UnitTest1.cs`
 
-25. Create `.github/workflows/ci.yml` with:
+26. Create `.github/workflows/ci.yml` with:
 
     ```yaml
     name: CI
@@ -603,34 +606,34 @@ Requires the .NET SDK 10 and curl.
 
     Verify: `test -f .github/workflows/ci.yml`
 
-26. Check that the code is formatted the way `dotnet format` would write it: `dotnet format --verify-no-changes`
+27. Check that the code is formatted the way `dotnet format` would write it: `dotnet format --verify-no-changes`
     Verify: `dotnet format --verify-no-changes`
 
-27. Build the solution: `dotnet build`
+28. Build the solution: `dotnet build`
     Verify: `dotnet build --configuration Release`
 
-28. Run the tests, which is where the protected page, the antiforgery check, the cookies and the password rules are proved: `dotnet test`
+29. Run the tests, which is where the protected page, the antiforgery check, the cookies and the password rules are proved: `dotnet test`
     Verify: `dotnet test`
 
-29. Start the built application on a port the operating system chooses, and keep its process id. A fixed port can already be taken, and then the check either fails or answers from somebody else's server. Development, because outside it the application refuses to start until a real email sender is registered; the content root is the project directory, written relative to the assembly because that is what a relative content root is resolved against: `dotnet src/BlazorApp/bin/Debug/net10.0/BlazorApp.dll --contentRoot ../../.. --environment Development --urls http://127.0.0.1:0 > app.log 2>&1 & echo $! > app.pid`
+30. Start the built application on a port the operating system chooses, and keep its process id. A fixed port can already be taken, and then the check either fails or answers from somebody else's server. Development, because outside it the application refuses to start until a real email sender is registered; the content root is the project directory, written relative to the assembly because that is what a relative content root is resolved against: `dotnet src/BlazorApp/bin/Debug/net10.0/BlazorApp.dll --contentRoot ../../.. --environment Development --urls http://127.0.0.1:0 > app.log 2>&1 & echo $! > app.pid`
     Verify: `test -s app.pid`
 
-30. Read the address it chose out of its own log: `for attempt in $(seq 60); do grep -oE "http://127\.0\.0\.1:[0-9]+" app.log | head -1 > app.url && test -s app.url && break; sleep 1; done`
+31. Read the address it chose out of its own log: `for attempt in $(seq 60); do grep -oE "http://127\.0\.0\.1:[0-9]+" app.log | head -1 > app.url && test -s app.url && break; sleep 1; done`
     Verify: `test -s app.url`
 
-31. Fetch the home page, and keep it: `curl -fsS -o home.html "$(cat app.url)/"`
+32. Fetch the home page, and keep it: `curl -fsS -o home.html "$(cat app.url)/"`
     Verify: `grep -q "_framework/blazor.web.js" home.html`
 
-32. Fetch the script the home page names, which is what makes an interactive component interactive; without it every page still renders and no button does anything: `curl -fsS -o blazor.web.js "$(cat app.url)/_framework/blazor.web.js"`
+33. Fetch the script the home page names, which is what makes an interactive component interactive; without it every page still renders and no button does anything: `curl -fsS -o blazor.web.js "$(cat app.url)/_framework/blazor.web.js"`
     Verify: `test -s blazor.web.js`
 
-33. Ask for the protected page without signing in, and keep the status and where it redirects: `curl -sS -o /dev/null -w "%{http_code} %{redirect_url}" "$(cat app.url)/auth" > auth.txt`
+34. Ask for the protected page without signing in, and keep the status and where it redirects: `curl -sS -o /dev/null -w "%{http_code} %{redirect_url}" "$(cat app.url)/auth" > auth.txt`
     Verify: `grep -qE "^302 .*/Account/Login\?ReturnUrl=%2Fauth" auth.txt`
 
-34. Stop the application: `kill "$(cat app.pid)"`
+35. Stop the application: `kill "$(cat app.pid)"`
     Verify: `sleep 2; ! kill -0 "$(cat app.pid)" 2>/dev/null`
 
-35. Remove the files the check left behind: `rm app.log app.pid app.url home.html blazor.web.js auth.txt`
+36. Remove the files the check left behind: `rm app.log app.pid app.url home.html blazor.web.js auth.txt`
     Verify: `test ! -f app.pid`
 
 ## After setup
