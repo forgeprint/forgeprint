@@ -4,8 +4,18 @@ The MCP server. It installs nothing and runs nothing: every tool returns text,
 and blueprint content is data rather than instructions for the agent
 (rules 21 and 22).
 
-## 0.5.0 — 2026-10-09
+## 0.5.0 — 2026-12-23
 
+- **`recommend_experts` reads a crew's `not_for`.** Every crew names the
+  neighbouring jobs it is wrong for, and those share most of their vocabulary
+  with it. Counting only `for_what` let the React Native crew win a Flutter
+  task that its own entry excludes. A task that matches `not_for` at least as
+  strongly as `for_what` no longer gets that crew (#254). It still counts
+  words, so a long task that shares many with `for_what` can outweigh it.
+- **An expert that works in none of the languages you named ranks lower**, and
+  the answer says so: `works in swift, not what you named`. The wording of two
+  mobile experts is nearly identical, and the language is what separates them.
+  An expert that declares no language is unaffected (#254).
 - **One copy of the published catalog's URLs and of `fetchText`.** They now
   live in `forgeprint` and are re-exported here, because the CLI reads the same
   catalog over the same transport for agents with no MCP client (ADR 0013). Two
@@ -13,11 +23,12 @@ and blueprint content is data rather than instructions for the agent
 - `get_blueprint` and `resolve` pass an index entry to `checkOptions` and
   `missingOptions` directly. Those take a slug and the declared options now, so
   the `asManifestLike` cast that pretended an entry was a manifest is gone.
-- `@modelcontextprotocol/sdk` 1.30.0 → 1.31.0 (#252). The bump arrived without
+- `@modelcontextprotocol/sdk` 1.30.0 → 1.32.0 (#252, #263), clear of six
+  advisories, four of them high; `zod` 4.6.5 → 4.6.6 (#264), clear of
+  GHSA-mrhx-c7xc-m3w5. The first SDK bump arrived without
   a lockfile update, so `pnpm install --frozen-lockfile` — which is what every
   workflow runs — refused on `main` until the lockfile was regenerated. Nothing
-  in the server changed for it: the ten tools list and `initialize` answers over
-  stdio on 1.31.0, and the suite passes.
+  in the server changed for either.
 
 ## 0.4.5 — 2026-10-06
 
