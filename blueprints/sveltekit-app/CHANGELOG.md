@@ -1,5 +1,19 @@
 # Changelog — sveltekit-app
 
+## 1.0.1 — 2026-12-22
+
+Security: pinned versions move past published advisories.
+
+- `vite` moves from 8.3.1 to 8.3.7. The critical one is GHSA-p4f5-76q4-ffq7:
+  remote code execution through a development server exposed to the network.
+- `@sveltejs/kit` moves to 2.70.4 and `@sveltejs/adapter-node` to 5.5.8.
+
+**Known gap.** Four advisories against SvelteKit are fixed only in 3.x, which
+removes `$lib` and changes the generated configuration, so it is a separate
+change. One of them is high, GHSA-3r8g-jcqq-3p5j; it affects only the
+experimental remote functions, which this blueprint does not use. The generated
+CI runs `npm audit --audit-level=high` and fails on it until then.
+
 ## 1.0.0 — 2026-09-25
 
 First version.

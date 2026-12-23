@@ -33,7 +33,7 @@ Requires Node.js 22 or newer and Docker.
        "test": "node --test --experimental-strip-types tests/*.test.ts"
      },
      "dependencies": {
-       "next": "16.3.6",
+       "next": "16.4.5",
        "react": "19.3.0",
        "react-dom": "19.3.0",
        "drizzle-orm": "0.45.3",
@@ -74,7 +74,7 @@ Requires Node.js 22 or newer and Docker.
        "check:client-bundle": "node scripts/check-client-bundle.mjs"
      },
      "dependencies": {
-       "next": "16.3.6",
+       "next": "16.4.5",
        "react": "19.3.0",
        "react-dom": "19.3.0",
        "drizzle-orm": "0.45.3",

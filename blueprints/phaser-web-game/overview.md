@@ -13,8 +13,8 @@ what `tier: official` means in this catalog and why this is `community`.
 
 - **Phaser 4.2.1**, the `latest` release on npm when this was written (4.0.0
   shipped on 2026-04-10; Phaser 3 is the previous major, and its examples do
-  not all carry over), **Vite 8.3.1**, **TypeScript 7.0.2** strict,
-  **Vitest 5.0.1** with **happy-dom 20.14.5**. All pinned exactly.
+  not all carry over), **Vite 8.3.7**, **TypeScript 7.0.2** strict,
+  **Vitest 5.0.1** with **happy-dom 21.0.4**. All pinned exactly.
 - A small, complete game to replace: move with the arrow keys or WASD, collect
   ten coins before a 30-second clock runs out, avoid a bouncing hazard, Space
   to play again.

@@ -49,7 +49,7 @@ leaves unproven.
        "@tauri-apps/cli": "2.11.5",
        "@types/node": "22.20.4",
        "typescript": "6.0.3",
-       "vite": "8.3.1",
+       "vite": "8.3.7",
        "vitest": "5.0.1"
      }
    }
@@ -445,7 +445,7 @@ leaves unproven.
     tauri = { version = "=2.11.6", features = [] }
 
     [dev-dependencies]
-    serde_json = "=1.0.151"
+    serde_json = "=1.0.157"
     # The mock runtime, for tests that go through the real IPC and ACL path.
     tauri = { version = "=2.11.6", features = ["test"] }
 

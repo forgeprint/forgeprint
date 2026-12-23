@@ -1,5 +1,14 @@
 # Changelog — phaser-web-game
 
+## 1.0.1 — 2026-12-22
+
+Security: pinned versions move past published advisories.
+
+- `vite` moves from 8.3.1 to 8.3.7. The critical one is GHSA-p4f5-76q4-ffq7:
+  remote code execution through a development server exposed to the network.
+- `happy-dom` moves from 20.14.5 to 21.0.4, the first release clear of its
+  advisories. The 20.x line has none.
+
 ## 1.0.0 — 2026-09-25
 
 First version, and the catalog's first `game` blueprint.

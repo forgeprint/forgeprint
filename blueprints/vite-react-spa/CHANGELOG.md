@@ -1,5 +1,13 @@
 # Changelog — vite-react-spa
 
+## 1.0.1 — 2026-12-22
+
+Security: pinned versions move past published advisories.
+
+- `vite` moves from 8.3.1 to 8.3.7. The critical one is GHSA-p4f5-76q4-ffq7:
+  remote code execution through a development server exposed to the network.
+- `react-router` moves from 8.4.0 to 8.5.1.
+
 ## 1.0.0 — 2026-09-25
 
 First version.

@@ -34,10 +34,10 @@ Requires Node.js 22.12 or newer, and `curl` for the last checks.
        "@ai-sdk/anthropic": "4.0.63",
        "@ai-sdk/react": "4.0.117",
        "ai": "7.0.114",
-       "next": "16.3.6",
+       "next": "16.4.5",
        "react": "19.3.0",
        "react-dom": "19.3.0",
-       "zod": "4.6.5"
+       "zod": "4.6.6"
      },
      "devDependencies": {
        "@tailwindcss/postcss": "4.3.3",
@@ -46,10 +46,10 @@ Requires Node.js 22.12 or newer, and `curl` for the last checks.
        "@types/node": "26.6.2",
        "@types/react": "19.3.0",
        "@types/react-dom": "19.3.0",
-       "happy-dom": "20.14.5",
+       "happy-dom": "21.0.4",
        "tailwindcss": "4.3.3",
        "typescript": "7.0.2",
-       "vite": "8.3.1",
+       "vite": "8.3.7",
        "vitest": "5.0.1"
      }
    }

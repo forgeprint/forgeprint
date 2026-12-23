@@ -39,9 +39,9 @@ site.
        "phaser": "4.2.1"
      },
      "devDependencies": {
-       "happy-dom": "20.14.5",
+       "happy-dom": "21.0.4",
        "typescript": "7.0.2",
-       "vite": "8.3.1",
+       "vite": "8.3.7",
        "vitest": "5.0.1"
      }
    }

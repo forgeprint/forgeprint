@@ -84,7 +84,7 @@ checked on any machine, with no account.
 - **Vitest 5.0.1, not the 4.1 line `sv` asks for.** npm cannot resolve Vitest
   4.1's optional peer set at all (it fails inside its dependency resolver), and
   5.0 works with the same configuration.
-- **An override pinning `cookie` to 0.7.2.** SvelteKit 2.70.3 still depends on
+- **An override pinning `cookie` to 0.7.2.** SvelteKit 2.70.4 still depends on
   `cookie` 0.6, which carries a low-severity advisory (GHSA-pxg6-pf52-xh8x).
   0.7 only adds validation, and every test passes on it. Remove the override
   when SvelteKit moves.

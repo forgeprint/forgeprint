@@ -1,5 +1,19 @@
 # Changelog — ai-chat-web-app
 
+## 1.0.1 — 2026-12-22
+
+Security: pinned versions move past published advisories.
+
+- `next` moves from 16.3.6 to 16.4.5, the first release clear of every known
+  advisory. Two are critical, both unauthenticated remote code execution:
+  GHSA-2464-fhr4-w9xw (SVG image optimisation) and GHSA-673q-mjm6-r5xr
+  (`use cache`).
+- `vite` moves from 8.3.1 to 8.3.7. The critical one is GHSA-p4f5-76q4-ffq7:
+  remote code execution through a development server exposed to the network.
+- `happy-dom` moves from 20.14.5 to 21.0.4, the first release clear of its
+  advisories. The 20.x line has none.
+- `zod` moves from 4.6.5 to 4.6.6.
+
 ## 1.0.0 — 2026-09-25
 
 First version. A Next.js 16 chat on the AI SDK 7 (`ai` 7.0.114,

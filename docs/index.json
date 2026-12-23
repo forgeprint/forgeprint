@@ -414,7 +414,7 @@
     {
       "slug": "ai-chat-web-app",
       "name": "AI Chat Web App",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -793,7 +793,7 @@
     {
       "slug": "browser-extension",
       "name": "Browser Extension (WXT, Manifest V3)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -912,7 +912,7 @@
     {
       "slug": "django-web-app",
       "name": "Django Web App",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -1848,7 +1848,7 @@
     {
       "slug": "nextjs-fullstack-app",
       "name": "Next.js Full-stack App",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -2042,7 +2042,7 @@
     {
       "slug": "phaser-web-game",
       "name": "Phaser Web Game",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -2804,7 +2804,7 @@
     {
       "slug": "sveltekit-app",
       "name": "SvelteKit App",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -2932,7 +2932,7 @@
     {
       "slug": "tanstack-start-app",
       "name": "TanStack Start App",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -2996,7 +2996,7 @@
     {
       "slug": "tauri-desktop-app",
       "name": "Tauri Desktop App",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -3315,7 +3315,7 @@
     {
       "slug": "vite-react-spa",
       "name": "Vite React SPA",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"

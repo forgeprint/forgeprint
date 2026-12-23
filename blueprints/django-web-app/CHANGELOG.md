@@ -1,5 +1,12 @@
 # Changelog — django-web-app
 
+## 1.0.1 — 2026-12-22
+
+Security: pinned versions move past published advisories.
+
+- `django` moves from 6.1.1 to 6.1.4. The critical one is GHSA-c7wh-8726-4mmj,
+  a SQL injection.
+
 All notable changes to this blueprint. The version here matches `version` in
 `manifest.yaml`, and every version bump needs an entry.
 

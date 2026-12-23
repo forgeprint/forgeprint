@@ -45,8 +45,8 @@ install instead of failing somewhere later.
      },
      "devDependencies": {
        "@eslint/js": "10.0.1",
-       "@sveltejs/adapter-node": "5.5.7",
-       "@sveltejs/kit": "2.70.3",
+       "@sveltejs/adapter-node": "5.5.8",
+       "@sveltejs/kit": "2.70.4",
        "@sveltejs/vite-plugin-svelte": "7.3.1",
        "@tailwindcss/vite": "4.3.3",
        "@types/node": "22.20.4",
@@ -62,13 +62,13 @@ install instead of failing somewhere later.
        "tailwindcss": "4.3.3",
        "typescript": "6.0.3",
        "typescript-eslint": "8.70.1",
-       "vite": "8.3.1",
+       "vite": "8.3.7",
        "vitest": "5.0.1"
      }
    }
    ```
 
-   Verify: `grep -q '"@sveltejs/kit": "2.70.3"' package.json`
+   Verify: `grep -q '"@sveltejs/kit": "2.70.4"' package.json`
 
 3. Install the pinned dependencies. This writes `package-lock.json`, which is committed and is what CI installs from: `npm install --no-audit --no-fund`
    Verify: `npm ls @sveltejs/kit @sveltejs/adapter-node svelte vite vitest cookie && test -f package-lock.json`
