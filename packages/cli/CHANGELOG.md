@@ -3,7 +3,7 @@
 The catalog tooling. Every pipeline step is a command here, so a contributor
 gets the same answer locally that a pull request gets in CI (ADR 0002).
 
-## 0.5.0 — 2026-10-09
+## 0.5.0 — 2026-12-23
 
 - **`get` works outside a checkout.** ADR 0013 point 7 promises an agent with
   no MCP client the same answer through the CLI, and names
@@ -62,6 +62,7 @@ machine` — and the run ends with the list and one sentence: "Another job in
   name, and no blueprint constrains that tool's version, so the wrong reading is
   never compared against anything. The day one does, the fix is an entry in the
   table.
+- `zod` 4.6.5 → 4.6.6 (#264), clear of GHSA-mrhx-c7xc-m3w5.
 
 ## 0.4.5 — 2026-10-06
 
