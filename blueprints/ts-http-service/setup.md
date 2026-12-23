@@ -26,8 +26,8 @@ Requires Node.js 22 or newer and Docker.
        "test": "node --test dist/*.test.js"
      },
      "dependencies": {
-       "hono": "4.13.8",
-       "@hono/node-server": "2.1.1",
+       "hono": "4.13.26",
+       "@hono/node-server": "2.1.6",
        "jose": "6.2.12"
      },
      "devDependencies": {

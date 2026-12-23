@@ -1,5 +1,11 @@
 # Changelog — langgraph-agent
 
+## 1.1.1 — 2026-12-23
+
+Security: pinned versions move past published advisories.
+
+- `langgraph` moves from 1.2.12 to 1.2.14, clear of GHSA-3fx2-cqw9-xr3c.
+
 ## 1.1.0 — 2026-09-24
 
 Where the human checkpoint goes, from the architecture review

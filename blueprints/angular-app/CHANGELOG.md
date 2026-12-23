@@ -1,5 +1,16 @@
 # Changelog — angular-app
 
+## 1.0.1 — 2026-12-23
+
+Security: pinned versions move past published advisories.
+
+- The Angular packages move from 22.2.0 to 22.2.1. Two high advisories in
+  `@angular/router` (GHSA-57xq-rjx2-v5xh, GHSA-62vg-58rm-qff7) allow a denial
+  of service during server-side rendering, which this blueprint does not turn
+  on.
+- `vitest` moves from 5.0.1 to 5.1.2, clear of two advisories in
+  `@vitest/mocker`. It runs in development only.
+
 ## 1.0.0 — 2026-09-25
 
 First version: Angular 22.2 as the framework now recommends starting it —

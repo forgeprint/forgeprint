@@ -19,7 +19,7 @@ Requires Python 3.10 or newer.
 3. Create `requirements.txt` with:
 
    ```text
-   langgraph==1.2.12
+   langgraph==1.2.14
    langchain-core==1.6.4
    ```
 

@@ -29,8 +29,8 @@ Requires Node.js 20 or newer.
        "start": "node dist/bin.js"
      },
      "dependencies": {
-       "@modelcontextprotocol/sdk": "1.30.0",
-       "zod": "4.6.5"
+       "@modelcontextprotocol/sdk": "1.32.0",
+       "zod": "4.6.6"
      },
      "devDependencies": {
        "@types/node": "26.6.2",

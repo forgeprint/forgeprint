@@ -58,7 +58,7 @@ this catalog and why this one is `community`.
 ## Cons
 
 - **Nobody has run this in anger.** See the notice above.
-- **`node>=22.12`.** Astro 7 requires it, and that is recent enough to be a
+- **`node>=22.23.4`.** Astro 7.4.7 requires it, and that is recent enough to be a
   wall on an older machine or an LTS-pinned CI image.
 - **The accessibility claim is narrower than the word suggests.** It is in
   `requirements` because the blueprint does real work there — the skip link,

@@ -1,5 +1,14 @@
 # Changelog — astro-content-site
 
+## 1.1.0 — 2026-12-23
+
+Security: pinned versions move past published advisories.
+
+- `astro` moves from 7.3.4 to 7.4.7, clear of GHSA-r3h5-4585-7x3w and
+  GHSA-mh32-jxcr-mh9f.
+- **Node.js 22.23.4 is the new floor**, up from 22.12, because Astro 7.4.7
+  requires it. The generated CI workflow uses the same version.
+
 ## 1.0.0 — 2026-09-23
 
 First version.
