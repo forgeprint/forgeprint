@@ -25,7 +25,7 @@ Requires Python 3.11 or newer, Docker, and `curl` for the last check.
    sqlalchemy==2.0.54
    asyncpg==0.31.0
    pydantic-settings==2.15.0
-   pyjwt==2.14.0
+   pyjwt==2.15.0
    ```
 
    Verify: `test -f requirements.txt`
@@ -42,7 +42,7 @@ Requires Python 3.11 or newer, Docker, and `curl` for the last check.
    sqlalchemy==2.0.54
    aiosqlite==0.22.1
    pydantic-settings==2.15.0
-   pyjwt==2.14.0
+   pyjwt==2.15.0
    ```
 
    Verify: `test -f requirements.txt`

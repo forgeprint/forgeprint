@@ -13,7 +13,7 @@ verification that fails.
 Requires Node.js 22.22.3 or newer (Angular 22's floor on the 22 line; 24.15 or
 newer also works) and npm. No browser download, no Docker, no account.
 
-1. Generate the workspace with the pinned Angular CLI: standalone components, zoneless change detection, Tailwind, no server rendering, no git repository (create one yourself afterwards), and no install yet, because the next step pins every version the generator would have left as a range: `NG_CLI_ANALYTICS=false npx --yes @angular/cli@22.2.0 new app --directory . --style tailwind --ssr=false --zoneless --skip-git --skip-install --package-manager npm --ai-config none --defaults`
+1. Generate the workspace with the pinned Angular CLI: standalone components, zoneless change detection, Tailwind, no server rendering, no git repository (create one yourself afterwards), and no install yet, because the next step pins every version the generator would have left as a range: `NG_CLI_ANALYTICS=false npx --yes @angular/cli@22.2.1 new app --directory . --style tailwind --ssr=false --zoneless --skip-git --skip-install --package-manager npm --ai-config none --defaults`
    Verify: `test -f angular.json && test -f src/main.ts`
 
 2. Pin every version exactly instead of the generator's ranges, add `@angular/localize` for i18n and angular-eslint for lint, and drop `@angular/forms`, which nothing here uses. `vitest` is pinned a second time under `overrides`, and npm refuses to install if the two ever differ. Vite's optional `@vitejs/devtools` peer leads to one that accepts any `vitest`; npm resolves that to the newest release instead of the pinned one, and npm 10 and 11 crash on the mismatch while building the tree ("Cannot read properties of null (reading 'edgesOut')"). None of those optional peers is installed. Replace `package.json` with:
@@ -36,22 +36,22 @@ newer also works) and npm. No browser download, no Docker, no account.
        "extract-i18n": "ng extract-i18n --output-path src/locale"
      },
      "overrides": {
-       "vitest": "5.0.1"
+       "vitest": "5.1.2"
      },
      "dependencies": {
-       "@angular/common": "22.2.0",
-       "@angular/compiler": "22.2.0",
-       "@angular/core": "22.2.0",
-       "@angular/platform-browser": "22.2.0",
-       "@angular/router": "22.2.0",
+       "@angular/common": "22.2.1",
+       "@angular/compiler": "22.2.1",
+       "@angular/core": "22.2.1",
+       "@angular/platform-browser": "22.2.1",
+       "@angular/router": "22.2.1",
        "rxjs": "7.8.2",
        "tslib": "2.8.1"
      },
      "devDependencies": {
-       "@angular/build": "22.2.0",
-       "@angular/cli": "22.2.0",
-       "@angular/compiler-cli": "22.2.0",
-       "@angular/localize": "22.2.0",
+       "@angular/build": "22.2.1",
+       "@angular/cli": "22.2.1",
+       "@angular/compiler-cli": "22.2.1",
+       "@angular/localize": "22.2.1",
        "@eslint/js": "10.0.1",
        "@tailwindcss/postcss": "4.3.3",
        "angular-eslint": "22.5.0",
@@ -62,7 +62,7 @@ newer also works) and npm. No browser download, no Docker, no account.
        "tailwindcss": "4.3.3",
        "typescript": "6.0.3",
        "typescript-eslint": "8.70.1",
-       "vitest": "5.0.1"
+       "vitest": "5.1.2"
      }
    }
    ```

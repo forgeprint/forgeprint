@@ -1,7 +1,7 @@
 schema: 1
 slug: astro-content-site
 name: 'Astro Content Site'
-version: 1.0.0
+version: 1.1.0
 tier: community
 provenance: generated
 maintainers: [aliosmanmho]
@@ -16,6 +16,6 @@ requirements: [seo, accessibility, ci]
 agents: [claude-code]
 options:
   content: [markdown, mdx]
-requires_tools: [node>=22.12]
+requires_tools: [node>=22.23.4]
 deprecated: false
 supersedes: null

@@ -3,6 +3,13 @@
 All notable changes to this blueprint. The version here matches `version` in
 `manifest.yaml`, and every version bump needs an entry.
 
+## 1.0.2 — 2026-12-23
+
+Security: pinned versions move past published advisories.
+
+- `pyjwt` moves from 2.14.0 to 2.15.0, clear of GHSA-42vr-xj54-vc7v (a crash
+  while parsing an unverified token) and GHSA-x33g-cr3x-6449.
+
 ## 1.0.1 — 2026-09-22
 
 Closes the findings of the architecture and security review

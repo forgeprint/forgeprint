@@ -536,7 +536,7 @@
     {
       "slug": "angular-app",
       "name": "Angular App",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -596,7 +596,7 @@
     {
       "slug": "astro-content-site",
       "name": "Astro Content Site",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -643,7 +643,7 @@
         "skills": []
       },
       "requires_tools": [
-        "node>=22.12"
+        "node>=22.23.4"
       ],
       "provenance": "generated",
       "recommended_experts": [],
@@ -1276,7 +1276,7 @@
     {
       "slug": "fastapi-service",
       "name": "FastAPI Service",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "tier": "official",
       "maintainers": [
         "aliosmanmho"
@@ -1650,7 +1650,7 @@
     {
       "slug": "langgraph-agent",
       "name": "LangGraph Agent",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -3123,7 +3123,7 @@
     {
       "slug": "ts-http-service",
       "name": "TypeScript HTTP Service",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "tier": "community",
       "maintainers": [
         "aliosmanmho"
@@ -3250,7 +3250,7 @@
     {
       "slug": "ts-mcp-server",
       "name": "TypeScript MCP Server",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tier": "official",
       "maintainers": [
         "aliosmanmho"

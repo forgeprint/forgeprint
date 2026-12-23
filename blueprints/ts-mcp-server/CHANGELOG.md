@@ -3,6 +3,16 @@
 All notable changes to this blueprint. The version here matches `version` in
 `manifest.yaml`, and every version bump needs an entry.
 
+## 1.1.1 — 2026-12-23
+
+Security: pinned versions move past published advisories.
+
+- `@modelcontextprotocol/sdk` moves from 1.30.0 to 1.32.0, clear of six
+  advisories. The two that reach the `http` transport here are high:
+  GHSA-f897-62hf-6gxq (no limit on request body size or batch length) and
+  GHSA-46jr-4wx8-v453 (one request could exhaust memory during validation).
+- `zod` moves from 4.6.5 to 4.6.6, clear of GHSA-mrhx-c7xc-m3w5 (high).
+
 ## 1.1.0 — 2026-09-22
 
 Closes the findings of the first architecture and security review

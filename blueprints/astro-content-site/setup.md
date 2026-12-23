@@ -11,7 +11,7 @@ verification that fails.
 Step numbers are shared across option branches, so the branch you did not pick
 can leave a gap in the numbering. That is expected; follow the steps in order.
 
-Requires Node.js 22.12 or newer, which is what Astro 7 requires.
+Requires Node.js 22.23.4 or newer, which is what Astro 7.4.7 requires.
 
 <!-- if options.content == markdown -->
 
@@ -29,7 +29,7 @@ Requires Node.js 22.12 or newer, which is what Astro 7 requires.
        "test": "astro build && node --test tests/*.test.mjs"
      },
      "dependencies": {
-       "astro": "7.3.4",
+       "astro": "7.4.7",
        "@astrojs/sitemap": "3.7.4",
        "@tailwindcss/vite": "4.3.3",
        "tailwindcss": "4.3.3"
@@ -57,7 +57,7 @@ Requires Node.js 22.12 or newer, which is what Astro 7 requires.
        "test": "astro build && node --test tests/*.test.mjs"
      },
      "dependencies": {
-       "astro": "7.3.4",
+       "astro": "7.4.7",
        "@astrojs/mdx": "8.0.2",
        "@astrojs/sitemap": "3.7.4",
        "@tailwindcss/vite": "4.3.3",
@@ -384,7 +384,7 @@ Requires Node.js 22.12 or newer, which is what Astro 7 requires.
           - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
           - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v5.0.0
             with:
-              node-version: '22.12'
+              node-version: '22.23.4'
           - run: npm install --no-audit --no-fund
           # `test` builds first, because the assertions read dist/ and would
           # otherwise be checking the previous build.

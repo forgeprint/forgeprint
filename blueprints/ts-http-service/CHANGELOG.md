@@ -1,5 +1,16 @@
 # Changelog — ts-http-service
 
+## 1.3.2 — 2026-12-23
+
+Security: pinned versions move past published advisories.
+
+On the `hono` variant only; `express` is unchanged.
+
+- `hono` moves from 4.13.8 to 4.13.26, clear of seven advisories. The one
+  closest to this service is GHSA-h7mg-cq63-vhpq: wildcard middleware skipped
+  for some route sets.
+- `@hono/node-server` moves from 2.1.1 to 2.1.6, clear of three.
+
 ## 1.3.1 — 2026-10-06
 
 Fix: the body validator treated a prototype key as a declared field.
